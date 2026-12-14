@@ -5,6 +5,9 @@ import { HOMEPAGE_ALERT_HEADING } from '@/lib/scraper-parse'
 import { formatNowWithRomeOffset } from '@/lib/rome-time'
 import type { SvincoloState, TrattoState } from '@/lib/types'
 
+/** Snapshot fisso (non alias): evita cambi di comportamento silenziosi e ritiri a sorpresa. */
+const DEFAULT_MODEL = 'gpt-5.5-2026-04-23'
+
 const ClosureWindowSchema = z.object({
   from: z.string(),
   to: z.string().optional(),
@@ -179,7 +182,7 @@ export async function interpretAvvisi(
   apiKey: string,
   testoAvvisi: string,
   now: Date = new Date(),
-  model: string = 'gpt-5'
+  model: string = DEFAULT_MODEL
 ): Promise<InterpretedAvvisi> {
   const client = new OpenAI({ apiKey })
 
